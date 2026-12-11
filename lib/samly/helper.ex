@@ -113,6 +113,8 @@ defmodule Samly.Helper do
       {:ok, xml}
     rescue
       error -> {:error, {:invalid_response, "#{inspect(error)}"}}
+    catch
+      :exit, {:fatal, reason} -> {:error, {:invalid_response, "#{inspect(reason)}"}}
     end
   end
 end
